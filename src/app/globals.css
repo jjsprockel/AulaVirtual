@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================
+   Aula Clínica · Identidad "tinta clínica"
+   Paleta: tinta (azul pizarra profundo), teal clínico (primario),
+   papel frío (fondo), ámbar de alerta, rojo de seguridad clínica.
+   Tipografía: Source Serif 4 (display) + Public Sans (UI/datos).
+   ============================================================ */
+
+:root {
+  /* Paleta base */
+  --ink-900: oklch(0.24 0.035 250);   /* tinta: titulares, sidebar */
+  --ink-700: oklch(0.36 0.03 250);
+  --teal-600: oklch(0.5 0.085 195);   /* teal clínico: primario */
+  --teal-700: oklch(0.43 0.08 195);
+  --paper: oklch(0.985 0.003 240);    /* papel frío */
+  --paper-2: oklch(0.965 0.005 240);
+
+  /* Tokens shadcn/ui */
+  --background: var(--paper);
+  --foreground: var(--ink-900);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink-900);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink-900);
+  --primary: var(--teal-600);
+  --primary-foreground: oklch(0.99 0.002 195);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink-700);
+  --muted: var(--paper-2);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.94 0.02 195);
+  --accent-foreground: var(--teal-700);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.008 240);
+  --input: oklch(0.9 0.008 240);
+  --ring: var(--teal-600);
+
+  /* Estados clínicos y de contenido */
+  --status-draft: oklch(0.55 0.02 250);
+  --status-open: var(--teal-600);
+  --status-scheduled: oklch(0.55 0.12 260);
+  --status-closed: oklch(0.45 0.03 250);
+  --status-warning: oklch(0.7 0.15 75);   /* ámbar */
+  --status-danger: oklch(0.55 0.2 25);    /* bandera de seguridad */
+
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink-900);
+  --color-ink-soft: var(--ink-700);
+  --color-status-draft: var(--status-draft);
+  --color-status-open: var(--status-open);
+  --color-status-scheduled: var(--status-scheduled);
+  --color-status-closed: var(--status-closed);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" on; /* números tabulares en tablas y métricas */
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Firma visual: riel de etapas (15 marcas) */
+.stage-rail {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+.stage-rail span {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--teal-600) 30%, var(--paper-2));
+}
+.stage-rail span[data-on="true"] {
+  background: var(--teal-600);
+  height: 10px;
+}
